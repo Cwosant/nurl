@@ -1,0 +1,7 @@
+builtins.fetchTree {
+  type = "github";
+  owner = "nix-community";
+  repo = "nurl";
+  ref = "v0.3.0";
+  narHash = "sha256-jZ+cCp1THDhfHH5yMmRPjGuthOqsgcF/3OjZ61FMdA4=";
+}

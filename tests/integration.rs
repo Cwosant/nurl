@@ -25,7 +25,7 @@ fn verify_outputs() {
             .strip_suffix(".stdout")
             .unwrap();
 
-        if matches!(name, "expr" | "hash" | "json" | "parse") {
+        if matches!(name, "expr" | "hash" | "json" | "parse" | "closure_parse") {
             eprintln!("skipping {}", path.display());
             continue;
         }
@@ -34,15 +34,28 @@ fn verify_outputs() {
 
         let mut expr = String::from_utf8(fs::read(&path).unwrap()).unwrap();
 
-        if name != "builtin_git" {
-            expr.insert_str(0, "(import <nixpkgs> { }).");
+        let builtin =
+            name.starts_with("builtin") || path.components().any(|c| c.as_os_str() == "builtins");
 
-            if path.parent().unwrap().file_name().unwrap() == "overwrite" {
-                if name == "basic" {
-                    expr.insert_str(0, r#"let pname = "nurl"; in "#);
-                } else {
-                    expr.insert_str(0, r#"let version = "0.3.0"; in "#);
-                }
+        if builtin {
+            Command::new("nix")
+                .arg("eval")
+                .arg("--extra-experimental-features")
+                .arg("nix-command flakes fetch-closure")
+                .arg("--impure")
+                .arg("--expr")
+                .arg(format!("builtins.seq ({expr}) true"))
+                .unwrap();
+            continue;
+        }
+
+        expr.insert_str(0, "(import <nixpkgs> { }).");
+
+        if path.parent().unwrap().file_name().unwrap() == "overwrite" {
+            if name == "basic" {
+                expr.insert_str(0, r#"let pname = "nurl"; in "#);
+            } else {
+                expr.insert_str(0, r#"let version = "0.3.0"; in "#);
             }
         }
 

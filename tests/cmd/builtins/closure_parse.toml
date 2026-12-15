@@ -1,0 +1,7 @@
+args = [
+    "https://cache.nixos.org",
+    "/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-hello",
+    "--parse",
+    "--fetcher",
+    "builtins.fetchClosure",
+]

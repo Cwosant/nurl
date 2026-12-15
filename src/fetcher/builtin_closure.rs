@@ -1,7 +1,7 @@
-use std::io::Write;
+use crate::{Url, config::FetcherConfig, fetcher::Fetcher};
 use eyre::{Result, bail};
 use serde_json::json;
-use crate::{Url, config::FetcherConfig, fetcher::Fetcher};
+use std::io::Write;
 
 pub struct BuiltinsFetchClosure;
 

@@ -43,8 +43,8 @@ impl<'a, T: RevlessFetcher> Fetcher<'a> for T {
 
         writeln!(out, "{} {{", Self::NAME)?;
 
-        if let Some(url) = cfg.overwrites.remove("url") {
-            writeln!(out, "{indent}  {url} = {url};")?;
+        if let Some(overwrite) = cfg.overwrites.remove("url") {
+            writeln!(out, "{indent}  {url} = {overwrite};")?;
         } else {
             writeln!(out, r#"{indent}  url = "{url}";"#)?;
         }

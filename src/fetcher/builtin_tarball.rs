@@ -1,5 +1,5 @@
-use eyre::Result;
 use crate::{Url, config::FetcherConfig, prefetch::flake_prefetch, revless::RevlessFetcher};
+use eyre::Result;
 pub struct BuiltinsFetchTarball;
 
 impl RevlessFetcher for BuiltinsFetchTarball {

@@ -50,13 +50,13 @@ impl<'a> SimpleFetcher<'a, 2> for FetchFromGitLab<'a> {
             .map(|(j, _)| j)
             .chain(once(url.path.len()))
         {
-            if matches!(url.path.get(i + 1 .. j), Some("" | "-") | None) {
+            if matches!(url.path.get(i + 1..j), Some("" | "-") | None) {
                 break;
             }
             i = j;
         }
 
-        let (path, repo) = url.path[.. i].rsplit_once('/')?;
+        let (path, repo) = url.path[..i].rsplit_once('/')?;
         let owner = match path.rsplit_once('/') {
             Some((group, owner)) => {
                 let _ = self.group.set(group);

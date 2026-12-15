@@ -1,0 +1,1 @@
+{"args":{"fromPath":"/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-hello","fromStore":"https://cache.nixos.org"},"fetcher":"builtins.fetchClosure"}

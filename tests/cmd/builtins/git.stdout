@@ -1,0 +1,4 @@
+builtins.fetchGit {
+  url = "https://gitlab.com/timvisee/ffsend";
+  ref = "v0.2.0";
+}
