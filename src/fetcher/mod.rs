@@ -26,16 +26,29 @@ use std::io::Write;
 use enum_dispatch::enum_dispatch;
 use eyre::Result;
 
-
-
 pub use self::{
-    builtin_closure::BuiltinsFetchClosure, builtin_tarball::BuiltinsFetchTarball,
-    builtin_tree::{BuiltinsFetchTree, TreeType}, builtin_url::BuiltinsFetchurl,
-    bitbucket::FetchFromBitbucket, builtin_git::BuiltinsFetchGit, crates_io::FetchCrate,
-    git::Fetchgit, gitea::FetchFromGitea, github::FetchFromGitHub, gitiles::FetchFromGitiles,
-    gitlab::FetchFromGitLab, hex::FetchHex, hg::Fetchhg, patch::Fetchpatch, patch2::Fetchpatch2,
-    pypi::FetchPypi, repo_or_cz::FetchFromRepoOrCz, sourcehut::FetchFromSourcehut, svn::Fetchsvn,
-    url::Fetchurl, zip::Fetchzip,
+    bitbucket::FetchFromBitbucket,
+    builtin_closure::BuiltinsFetchClosure,
+    builtin_git::BuiltinsFetchGit,
+    builtin_tarball::BuiltinsFetchTarball,
+    builtin_tree::{BuiltinsFetchTree, TreeType},
+    builtin_url::BuiltinsFetchurl,
+    crates_io::FetchCrate,
+    git::Fetchgit,
+    gitea::FetchFromGitea,
+    github::FetchFromGitHub,
+    gitiles::FetchFromGitiles,
+    gitlab::FetchFromGitLab,
+    hex::FetchHex,
+    hg::Fetchhg,
+    patch::Fetchpatch,
+    patch2::Fetchpatch2,
+    pypi::FetchPypi,
+    repo_or_cz::FetchFromRepoOrCz,
+    sourcehut::FetchFromSourcehut,
+    svn::Fetchsvn,
+    url::Fetchurl,
+    zip::Fetchzip,
 };
 use crate::{Url, config::FetcherConfig};
 

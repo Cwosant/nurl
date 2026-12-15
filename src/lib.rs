@@ -21,11 +21,10 @@ use crate::{
     config::FetcherConfig,
     fetcher::{
         BuiltinsFetchClosure, BuiltinsFetchGit, BuiltinsFetchTarball, BuiltinsFetchTree,
-        BuiltinsFetchurl, TreeType,
-        FetchCrate, FetchFromBitbucket, FetchFromGitHub, FetchFromGitLab,
+        BuiltinsFetchurl, FetchCrate, FetchFromBitbucket, FetchFromGitHub, FetchFromGitLab,
         FetchFromGitea, FetchFromGitiles, FetchFromRepoOrCz, FetchFromSourcehut, FetchHex,
         FetchPypi, Fetcher, FetcherDispatch, Fetchgit, Fetchhg, Fetchpatch, Fetchpatch2, Fetchsvn,
-        Fetchurl, Fetchzip,
+        Fetchurl, Fetchzip, TreeType,
     },
     prefetch::fod_prefetch,
 };
@@ -67,7 +66,7 @@ pub fn nurl(opts: Opts) -> Result<String> {
 }
 
 /// Run nurl, writing the result to `out`.
-pub fn nurl_impl(opts: Opts, out: &mut impl Write, terminal : bool) -> Result<()> {
+pub fn nurl_impl(opts: Opts, out: &mut impl Write, terminal: bool) -> Result<()> {
     if let Some(expr) = opts.expr {
         write!(
             out,
@@ -124,14 +123,16 @@ pub fn nurl_impl(opts: Opts, out: &mut impl Write, terminal : bool) -> Result<()
         (Some(FetcherFunction::BuiltinsFetchClosure), ..) => BuiltinsFetchClosure.into(),
         (Some(FetcherFunction::BuiltinsFetchTarball), ..) => BuiltinsFetchTarball.into(),
         (Some(FetcherFunction::BuiltinsFetchurl), ..) => BuiltinsFetchurl.into(),
-        (Some(FetcherFunction::BuiltinsFetchTree), host, _) => BuiltinsFetchTree(if is_archive(path) {
-            TreeType::Tarball
-        } else if host == Some("github.com") {
-            TreeType::GitHub
-        } else {
-            TreeType::Git
-        })
-        .into(),
+        (Some(FetcherFunction::BuiltinsFetchTree), host, _) => {
+            BuiltinsFetchTree(if is_archive(path) {
+                TreeType::Tarball
+            } else if host == Some("github.com") {
+                TreeType::GitHub
+            } else {
+                TreeType::Git
+            })
+            .into()
+        }
 
         // high priority
 

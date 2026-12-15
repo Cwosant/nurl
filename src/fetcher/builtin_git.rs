@@ -18,13 +18,15 @@ impl<'a> Fetcher<'a> for BuiltinsFetchGit {
 
         writeln!(out, "builtins.fetchGit {{")?;
 
-        if let Some(url) = cfg.overwrites.remove("url") {
-            writeln!(out, "{indent}  {url} = {url};")?;
+        if let Some(overwrite) = cfg.overwrites.remove("url") {
+            writeln!(out, "{indent}  url = {overwrite};")?;
         } else {
             writeln!(out, r#"{indent}  url = "{url}";"#)?;
         }
 
-        if let Some(rev_key) = &cfg.overwrite_rev {
+        if let Some(overwrite) = &cfg.overwrite_rev {
+            writeln!(out, "{indent}  {rev_key} = {overwrite};")?;
+        } else if let Some(rev) = cfg.overwrites.remove(rev_key) {
             writeln!(out, "{indent}  {rev_key} = {rev};")?;
         } else if let Some(rev) = cfg.overwrites.remove(rev_key) {
             writeln!(out, "{indent}  {rev_key} = {rev};")?;
