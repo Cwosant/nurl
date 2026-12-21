@@ -78,7 +78,7 @@ impl<'a> SimpleFetcher<'a, 2> for FetchFromGitLab<'a> {
         }
         write!(url, "{owner}%2F{repo}/repository/commits?per_page=1")?;
 
-        let [Commit { id }] = ureq::get(&url)
+        let [Commit { id }] = crate::tls_agent().get(&url)
             .call()?
             .into_body()
             .read_json::<[_; 1]>()

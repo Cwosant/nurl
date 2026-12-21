@@ -32,7 +32,7 @@ impl SimpleFetcher<'_, 2> for FetchFromGitea<'_> {
             self.0,
         );
 
-        let [Commit { sha }] = ureq::get(&url)
+        let [Commit { sha }] = crate::tls_agent().get(&url)
             .call()?
             .into_body()
             .read_json::<[_; 1]>()

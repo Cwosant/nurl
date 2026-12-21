@@ -15,6 +15,7 @@ use bstr::ByteSlice;
 use clap::ValueEnum;
 use eyre::{Result, bail};
 use gix_url::Scheme;
+use ureq::tls::{TlsConfig, TlsProvider};
 
 use crate::{
     cli::{FetcherFunction, Opts},
@@ -28,6 +29,19 @@ use crate::{
     },
     prefetch::fod_prefetch,
 };
+
+/// create a minimal ureq Agent
+/// allows minimizing ureq
+pub fn tls_agent() -> ureq::Agent {
+    let config = ureq::Agent::config_builder()
+        .tls_config(
+            TlsConfig::builder()
+                .provider(TlsProvider::NativeTls)
+                .build(),
+        )
+        .build();
+    ureq::Agent::new_with_config(config)
+}
 
 pub struct Url<'a> {
     url: &'a str,
