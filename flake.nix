@@ -72,6 +72,7 @@
           env = {
             GEN_ARTIFACTS = "artifacts";
           };
+          buildFeatures = [ "artifacts" ];
 
           postInstall = ''
             wrapProgram $out/bin/nurl \

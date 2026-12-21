@@ -1,6 +1,7 @@
+use std::io::Write;
+
 use eyre::{Result, bail};
 use serde_json::{Value, json};
-use std::io::Write;
 
 use crate::{
     Url,

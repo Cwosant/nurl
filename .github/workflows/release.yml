@@ -77,7 +77,7 @@ jobs:
       - name: Cargo build
         run: |
           rustup toolchain install nightly --profile minimal
-          cargo +nightly build
+          cargo +nightly build --features artifacts
         env:
           GEN_ARTIFACTS: artifacts
 

@@ -50,13 +50,13 @@ impl<'a> SimpleFetcher<'a, 2> for FetchFromGitLab<'a> {
             .map(|(j, _)| j)
             .chain(once(url.path.len()))
         {
-            if matches!(url.path.get(i + 1..j), Some("" | "-") | None) {
+            if matches!(url.path.get(i + 1 .. j), Some("" | "-") | None) {
                 break;
             }
             i = j;
         }
 
-        let (path, repo) = url.path[..i].rsplit_once('/')?;
+        let (path, repo) = url.path[.. i].rsplit_once('/')?;
         let owner = match path.rsplit_once('/') {
             Some((group, owner)) => {
                 let _ = self.group.set(group);
@@ -78,7 +78,8 @@ impl<'a> SimpleFetcher<'a, 2> for FetchFromGitLab<'a> {
         }
         write!(url, "{owner}%2F{repo}/repository/commits?per_page=1")?;
 
-        let [Commit { id }] = crate::tls_agent().get(&url)
+        let [Commit { id }] = crate::tls_agent()
+            .get(&url)
             .call()?
             .into_body()
             .read_json::<[_; 1]>()

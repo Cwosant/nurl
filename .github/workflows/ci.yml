@@ -39,7 +39,7 @@ jobs:
       - name: Cargo build
         run: |
           rustup toolchain install stable --profile minimal -t ${{ matrix.target }}
-          cargo build --target ${{ matrix.target }}
+          cargo build --target ${{ matrix.target }} --features artifacts
         env:
           GEN_ARTIFACTS: artifacts
 

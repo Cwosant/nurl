@@ -1,17 +1,23 @@
-use std::{
-    env,
-    fs::{File, create_dir_all},
-    path::Path,
-};
-
-use clap::CommandFactory;
-use clap_complete::{Shell, generate_to};
-use clap_mangen::Man;
-
+#[cfg(feature = "artifacts")]
 include!("src/cli.rs");
 
 fn main() {
     println!("cargo:rerun-if-env-changed=GEN_ARTIFACTS");
+    #[cfg(feature = "artifacts")]
+    generate();
+}
+
+#[cfg(feature = "artifacts")]
+fn generate() {
+    use std::{
+        env,
+        fs::{File, create_dir_all},
+        path::Path,
+    };
+
+    use clap::CommandFactory;
+    use clap_complete::{Shell, generate_to};
+    use clap_mangen::Man;
 
     if let Some(dir) = env::var_os("GEN_ARTIFACTS") {
         let out = &Path::new(&dir);

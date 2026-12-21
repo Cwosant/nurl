@@ -36,7 +36,8 @@ impl SimpleFetcher<'_, 2> for FetchFromGitHub<'_> {
         let url = format!("https://api.{host}/repos/{owner}/{repo}/commits?per_page=1");
 
         // https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api
-        let mut request = crate::tls_agent().get(&url)
+        let mut request = crate::tls_agent()
+            .get(&url)
             .header("Accept", "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28");
 

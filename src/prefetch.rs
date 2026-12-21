@@ -25,6 +25,7 @@ impl GetStdout for Command {
     }
 }
 
+#[cfg(feature = "cli")]
 macro_rules! info {
     ($($tt:tt)+) => {{
         use owo_colors::{OwoColorize, Stream, Style};
@@ -37,6 +38,7 @@ macro_rules! info {
 }
 
 pub fn flake_prefetch(flake_ref: String) -> Result<String> {
+    #[cfg(feature = "cli")]
     info!(
         "$ nix flake prefetch --extra-experimental-features 'nix-command flakes' --json {flake_ref}"
     );
@@ -72,6 +74,7 @@ pub fn git_prefetch(git_scheme: bool, url: &str, rev: &str, submodules: bool) ->
 }
 
 pub fn url_prefetch(url: &str) -> Result<String> {
+    #[cfg(feature = "cli")]
     info!("$ nix store prefetch-file --json {url}");
 
     Ok(serde_json::from_slice::<PrefetchOutput>(
@@ -88,6 +91,7 @@ pub fn url_prefetch(url: &str) -> Result<String> {
 }
 
 pub fn fod_prefetch(expr: String) -> Result<String> {
+    #[cfg(feature = "cli")]
     info!(
         "$ nix build --extra-experimental-features 'nix-command flakes' --impure --no-link --expr '{expr}'"
     );
