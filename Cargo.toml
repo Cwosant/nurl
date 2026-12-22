@@ -51,12 +51,20 @@ features = ["json", "native-tls"]
 clap_complete = { version = "4.6.9", optional = true }
 clap_mangen = { version = "0.3.3", optional = true }
 
+[build-dependencies.clap]
+version = "4.6.6"
+default-features = false
+features = ["std", "derive", "cargo", "help", "usage", "error-context"]
+optional = true
+
 [dev-dependencies]
 assert_cmd = "2.2.2"
 nu-glob = "0.115.0"
 trycmd = "1.2.1"
 
 [profile.release]
+opt-level = "s" # this is a network limited app
 lto = true
-panic = "abort"
 codegen-units = 1
+strip = true
+panic = "abort"

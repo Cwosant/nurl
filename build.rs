@@ -17,9 +17,11 @@ fn generate() {
         path::Path,
     };
 
-    use clap::CommandFactory;
+    use clap::{CommandFactory, ValueEnum};
     use clap_complete::{Shell, generate_to};
     use clap_mangen::Man;
+
+    use cli::Opts;
 
     if let Some(dir) = env::var_os("GEN_ARTIFACTS") {
         let out = &Path::new(&dir);
