@@ -5,7 +5,7 @@ authors = ["figsoda <figsoda@pm.me>", "MadMcCrow <noe.perard+cwosant@gmail.com>"
 edition = "2024"
 description = "Generate Nix fetcher calls from repository URLs"
 readme = "README.md"
-homepage = "https://github.com/nix-community/nurl"
+# homepage = "https://github.com/nix-community/nurl" # redondant with repository
 repository = "https://github.com/nix-community/nurl"
 license = "MPL-2.0"
 keywords = ["cli", "fetch", "git", "nix", "prefetch"]
@@ -14,9 +14,9 @@ categories = ["command-line-utilities"]
 [features]
 default = ["cli"]
 # binary only: pretty errors and color detection
-cli = ["dep:color-eyre", "dep:supports-color", "dep:owo-colors"]
+cli = ["dep:clap", "dep:color-eyre", "dep:supports-color", "dep:owo-colors"]
 # man page and shell completions (used with GEN_ARTIFACTS)
-artifacts = ["dep:clap_complete", "dep:clap_mangen"]
+artifacts = ["cli", "dep:clap_complete", "dep:clap_mangen"]
 
 [[bin]]
 name = "nurl"
@@ -40,6 +40,7 @@ owo-colors = { version = "4.3.0", features = ["supports-colors"], optional = tru
 version = "4.6.6"
 default-features = false
 features = ["std", "derive", "cargo", "help", "usage", "error-context", "unicode", "wrap_help"]
+optional = true
 
 [dependencies.ureq]
 version = "3.4.0"
@@ -49,11 +50,6 @@ features = ["json", "native-tls"]
 [build-dependencies]
 clap_complete = { version = "4.6.9", optional = true }
 clap_mangen = { version = "0.3.3", optional = true }
-
-[build-dependencies.clap]
-version = "4.6.6"
-default-features = false
-features = ["std", "derive", "cargo", "help", "usage", "error-context"]
 
 [dev-dependencies]
 assert_cmd = "2.2.2"

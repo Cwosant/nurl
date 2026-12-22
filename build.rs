@@ -1,5 +1,7 @@
 #[cfg(feature = "artifacts")]
-include!("src/cli.rs");
+#[allow(dead_code)]
+#[path = "src/cli/mod.rs"]
+mod cli;
 
 fn main() {
     println!("cargo:rerun-if-env-changed=GEN_ARTIFACTS");

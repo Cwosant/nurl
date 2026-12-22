@@ -1,3 +1,4 @@
+//! functions to use nurl
 pub mod cli;
 mod config;
 mod fetcher;
@@ -12,13 +13,13 @@ use std::{
 };
 
 use bstr::ByteSlice;
-use clap::ValueEnum;
 use eyre::{Result, bail};
 use gix_url::Scheme;
 use ureq::tls::{TlsConfig, TlsProvider};
 
+use crate::cli::{FetcherFunction, Opts};
+
 use crate::{
-    cli::{FetcherFunction, Opts},
     config::FetcherConfig,
     fetcher::{
         BuiltinsFetchClosure, BuiltinsFetchGit, BuiltinsFetchTarball, BuiltinsFetchTree,
@@ -72,6 +73,7 @@ pub enum GitScheme {
 
 /// call nurl and return the string it would have displayed
 /// note : not sure about the soundness of that API
+/// #[cfg(feature = "cli")]
 pub fn nurl(opts: Opts) -> Result<String> {
     let mut buffer = Vec::new();
     nurl_impl(opts, &mut buffer, false)?;
@@ -98,22 +100,17 @@ pub fn nurl_impl(opts: Opts, out: &mut impl Write, terminal: bool) -> Result<()>
     }
 
     if opts.list_fetchers || opts.list_possible_fetchers {
-        let fetchers = FetcherFunction::value_variants()
+        let names: Vec<_> = FetcherFunction::ALL
             .iter()
-            .filter(|fetcher| opts.list_fetchers || !fetcher.is_builtin())
-            .filter_map(ValueEnum::to_possible_value);
+            .filter(|f| opts.list_fetchers || !f.is_builtin())
+            .map(|f| f.name())
+            .collect();
 
         if let Some(sep) = opts.list_sep {
-            let mut fetchers = fetchers;
-            if let Some(fetcher) = fetchers.next() {
-                write!(out, "{}", fetcher.get_name())?;
-            }
-            for fetcher in fetchers {
-                write!(out, "{}{}", sep, fetcher.get_name())?;
-            }
+            write!(out, "{}", names.join(&sep))?;
         } else {
-            for fetcher in fetchers {
-                writeln!(out, "{}", fetcher.get_name())?;
+            for name in names {
+                writeln!(out, "{name}")?;
             }
         }
 
