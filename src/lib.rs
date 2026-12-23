@@ -17,7 +17,7 @@ use eyre::{Result, bail};
 use gix_url::Scheme;
 use ureq::tls::{TlsConfig, TlsProvider};
 
-use crate::cli::{FetcherFunction, Opts};
+pub use crate::cli::{FetcherFunction, Opts};
 
 use crate::{
     config::FetcherConfig,
